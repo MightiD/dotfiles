@@ -7,6 +7,7 @@
             pihole
             jellyfin
             immich
+            arr
         ];
     };
 }
