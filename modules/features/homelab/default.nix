@@ -3,6 +3,7 @@
         imports = with self.nixosModules; [
             helperFunctions
 
+            ddns
             traefik
             pihole
             jellyfin
