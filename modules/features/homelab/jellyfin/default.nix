@@ -18,7 +18,7 @@
             volumes = [
                 "/containers/jellyfin/config:/config"
                 "/containers/jellyfin/cache:/cache"
-                # "/tank/media:/media"
+                "/tank/media:/media"
             ];
 
             networks = [ "traefik" ];
