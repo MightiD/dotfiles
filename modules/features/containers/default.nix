@@ -5,21 +5,25 @@
                 enable = true;
             };
 
-            docker = {
+            podman = {
                 enable = true;
+                dockerCompat = true;
 
-                daemon.settings = {
-                    pruning = {
-                        enabled = true;
-                        interval = "7d";
-                    };
+                autoPrune = {
+                    enable = true;
+                    dates = "weekly";
                 };
             };
+
+            oci-containers.backend = "podman";
         };
 
         environment.systemPackages = with pkgs; [
             docker-compose
+            podman-tui
             lazydocker
         ];
+
+        users.users.mightid.extraGroups = [ "podman" ];
     });
 }

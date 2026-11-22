@@ -6,6 +6,8 @@
             networking-homelab
             smbServer
             openvpnServer
+
+            homelabContainers
         ];
     };
 }
