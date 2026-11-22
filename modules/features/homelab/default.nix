@@ -4,6 +4,7 @@
             helperFunctions
 
             traefik
+            pihole
             jellyfin
         ];
     };
