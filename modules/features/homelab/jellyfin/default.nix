@@ -10,7 +10,6 @@
         virtualisation.oci-containers.containers.jellyfin = {
             image = "jellyfin/jellyfin";
             autoStart = true;
-            user = "1000:1000";
 
             devices = [
                 "/dev/dri/renderD128:/dev/dri/renderD128"
@@ -20,11 +19,6 @@
                 "/containers/jellyfin/config:/config"
                 "/containers/jellyfin/cache:/cache"
                 # "/tank/media:/media"
-            ];
-
-            extraOptions = [
-                "--group-add=303"
-                "--group-add=26"
             ];
 
             networks = [ "traefik" ];

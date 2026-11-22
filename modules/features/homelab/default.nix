@@ -6,6 +6,7 @@
             traefik
             pihole
             jellyfin
+            immich
         ];
     };
 }
