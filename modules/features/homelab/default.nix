@@ -8,6 +8,7 @@
             pihole
             jellyfin
             immich
+            gitea
             arr
         ];
     };
