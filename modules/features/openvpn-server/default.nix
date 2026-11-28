@@ -19,7 +19,7 @@
                 tls-groups X25519:prime256v1:secp384r1:secp521r1
                 server 10.8.0.0 255.255.255.0
                 push "route 192.168.1.0 255.255.0.0"
-                push "dhcp-option DNS 192.168.0.255"
+                push "dhcp-option DNS 192.168.0.69"
                 push "redirect-gateway def1 bypass-dhcp"
                 persist-key
                 persist-tun
