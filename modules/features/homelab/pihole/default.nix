@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.pihole = {
+    flake.nixosModules.pihole = { config, ...}: {
         containerDirs = [
             "/containers/pihole"
         ];
@@ -37,6 +37,16 @@
                 "traefik.http.routers.pihole.rule" = "Host(`dns.internal`)";
                 "traefik.http.routers.pihole.entrypoints" = "web";
                 "traefik.http.services.pihole.loadbalancer.server.port" = "80";
+            };
+        };
+
+        systemd.services."${config.virtualisation.oci-containers.backend}-pihole" = {
+            after = [ "network-online.target" ];
+            wants = [ "network-online.target" ];
+            startLimitIntervalSec = 0;
+            serviceConfig = {
+                Restart = "on-failure";
+                RestartSec = 5;
             };
         };
     };
