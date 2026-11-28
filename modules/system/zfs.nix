@@ -1,6 +1,9 @@
 {...}: {
-    flake.nixosModules.zfs = {
-        boot.supportedFilesystems = [ "zfs" ];
+    flake.nixosModules.zfs = {config, lib, ...}: {
+        boot = {
+            supportedFilesystems = [ "zfs" ];
+            kernelPackages = lib.mkForce config.boot.zfs.package.latestCompatibleLinuxPackages;
+        };
 
         networking.hostId = "42069420";
 
