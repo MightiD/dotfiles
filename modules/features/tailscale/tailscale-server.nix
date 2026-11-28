@@ -10,6 +10,7 @@
             extraUpFlags = [
                 "--advertise-exit-node"
                 "--advertise-routes=192.168.0.0/16"
+                "--acccept-dns=false"
             ];
         };
     });
