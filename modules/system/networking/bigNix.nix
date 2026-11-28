@@ -19,7 +19,7 @@
                 ipv4 = {
                     method = "manual";
                     address1 = "192.168.100.100/16,192.168.0.1";
-                    dns = "192.168.255.1;";
+                    dns = "192.168.0.255;";
                 };
                 ipv6.method = "disabled";
 
