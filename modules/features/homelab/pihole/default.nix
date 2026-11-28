@@ -9,8 +9,8 @@
         virtualisation.oci-containers.containers.pihole = {
             image = "pihole/pihole:latest";
             ports = [
-                "192.168.255.1:53:53/tcp"
-                "192.168.255.1:53:53/udp"
+                "192.168.0.255:53:53/tcp"
+                "192.168.0.255:53:53/udp"
             ];
             autoStart = true;
 
@@ -21,6 +21,7 @@
             environment = {
                 TZ = "Europe/London";
                 FTLCONF_dns_listeningMode = "ALL";
+                FTLCONF_misc_dnsmasq_lines = "address=/internal/192.168.0.255";
             };
 
             extraOptions = [
