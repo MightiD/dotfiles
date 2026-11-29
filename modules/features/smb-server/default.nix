@@ -19,7 +19,7 @@
                 "private" = {
                     "path" = "/tank/files";
                     "force user" = "mightid";
-                    "force group" = "mightid";
+                    "force group" = "users";
                     "create mask" = "0774";
                     "force create mode" = "0774";
                     "directory mask" = "0775";
@@ -32,7 +32,7 @@
                 "media" = {
                     "path" = "/tank/media";
                     "force user" = "mightid";
-                    "force group" = "mightid";
+                    "force group" = "users";
                     "create mask" = "0774";
                     "force create mode" = "0774";
                     "directory mask" = "0775";
