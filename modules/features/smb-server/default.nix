@@ -49,5 +49,7 @@
             enable = true;
             openFirewall = true;
         };
+
+        networking.firewall.allowedTCPPorts = [ 139 445 ];
     };
 }
