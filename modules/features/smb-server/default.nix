@@ -21,7 +21,7 @@
                     "force user" = "mightid";
                     "force group" = "mightid";
                     "create mask" = "0774";
-                    "force create mask" = "0774";
+                    "force create mode" = "0774";
                     "directory mask" = "0775";
                     "force directory mode" = "0775";
                     "browseable" = "yes";
@@ -34,7 +34,7 @@
                     "force user" = "mightid";
                     "force group" = "mightid";
                     "create mask" = "0774";
-                    "force create mask" = "0774";
+                    "force create mode" = "0774";
                     "directory mask" = "0775";
                     "force directory mode" = "0775";
                     "browseable" = "yes";
