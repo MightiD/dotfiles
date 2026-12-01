@@ -1,5 +1,5 @@
-{inputs, moduleWithSystem, ...}: {
-    flake.nixosModules.smbServer = moduleWithSystem({...}: {
+{
+    flake.nixosModules.smbServer = {
         services.samba = {
             enable = true;
             securityType = "user";
@@ -19,11 +19,11 @@
                 "private" = {
                     "path" = "/tank/files";
                     "force user" = "mightid";
-                    "force group" = "mightid";
+                    "force group" = "users";
                     "create mask" = "0774";
-                    "force create mask" = "0774";
+                    "force create mode" = "0774";
                     "directory mask" = "0775";
-                    "force directory mask" = "0775";
+                    "force directory mode" = "0775";
                     "browseable" = "yes";
                     "writable" = "yes";
                     "read only" = "no";
@@ -32,11 +32,11 @@
                 "media" = {
                     "path" = "/tank/media";
                     "force user" = "mightid";
-                    "force group" = "mightid";
+                    "force group" = "users";
                     "create mask" = "0774";
-                    "force create mask" = "0774";
+                    "force create mode" = "0774";
                     "directory mask" = "0775";
-                    "force directory mask" = "0775";
+                    "force directory mode" = "0775";
                     "browseable" = "yes";
                     "writable" = "yes";
                     "read only" = "no";
@@ -49,5 +49,7 @@
             enable = true;
             openFirewall = true;
         };
-    });
+
+        networking.firewall.allowedTCPPorts = [ 139 445 ];
+    };
 }

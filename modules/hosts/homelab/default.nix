@@ -3,9 +3,12 @@
         modules = with self.nixosModules; [
             homelabHostConfiguration
             system
+            zfs
             networking-homelab
             smbServer
             openvpnServer
+
+            homelabContainers
         ];
     };
 }
