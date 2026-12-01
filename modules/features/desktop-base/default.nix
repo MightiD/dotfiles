@@ -13,6 +13,7 @@
             office
             gaming
             vscodium
+            mullvad
         ];
     in {
         imports = modules;
