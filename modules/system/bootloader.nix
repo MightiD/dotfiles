@@ -1,16 +1,16 @@
 {...}: {
-    flake.nixosModules.bootloader = {pkgs, ...}: {
+    flake.nixosModules.bootloader = {lib, pkgs, ...}: {
         boot = {
             loader = {
                 timeout = 2;
                 efi = {
                     canTouchEfiVariables = true;
                 };
-                grub = {
-                    efiSupport = true;
-                    device = "nodev";
+                systemd-boot = {
+                    enable = true;
+                    configurationLimit = 10;
                     memtest86.enable = true;
-                    useOSProber = true;
+                    editor = false;
                 };
             };
 
@@ -19,7 +19,6 @@
                 theme = "bgrt";
             };
 
-            initrd.verbose = false;
             consoleLogLevel = 0;
 
             kernelParams = [
@@ -29,7 +28,11 @@
                 "rd.systemd.show_status=auto"
             ];
 
-            kernelPackages = pkgs.linuxPackages_latest;
+            kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
         };
+
+        environment.systemPackages = with pkgs; [
+            sbctl
+        ];
     };
 }
