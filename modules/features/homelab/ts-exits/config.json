@@ -1,0 +1,20 @@
+{
+  "pia": {
+    "username": "p1234567",
+    "password": "your-pia-password"
+  },
+  "regions": [
+    {
+      "name": "nl",
+      "region": "Netherlands",
+      "hostname": "vpn-exit-nl",
+      "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "name": "jp",
+      "region": "Japan",
+      "hostname": "vpn-exit-jp",
+      "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ]
+}
