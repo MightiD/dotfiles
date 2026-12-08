@@ -12,3 +12,5 @@ result-*
 *.key
 secrets.yaml
 .env
+
+config.json
