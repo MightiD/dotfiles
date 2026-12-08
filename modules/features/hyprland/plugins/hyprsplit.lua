@@ -439,6 +439,10 @@ hl.on("config.reloaded", function()
 end)
 
 hl.on("monitor.added", function(monitor)
+    if monitor == nil or monitor.is_mirror or monitor.id == -1 then
+        return
+    end
+
     local cursor_no_warps_orig = hl.get_config("cursor.no_warps")
     hl.config({ cursor = { no_warps = true } })
 
