@@ -120,12 +120,11 @@
             (map mkRefreshService regions)
             ++ (map (region : {
                 "pia-wg-refresh-${region.name}" = {
-                    wantedBy = [ "multi-user.target" ];
                     after = [ "network-online.target" ];
                     wants = [ "network-online.target" ];
                 };
 
-                "poman-gluetun-${region.name}" = {
+                "podman-gluetun-${region.name}" = {
                     requires = [ "pia-wg-refresh-${region.name}.service" ];
                     after = [ "pia-wg-refresh-${region.name}.service" ];
                 };
