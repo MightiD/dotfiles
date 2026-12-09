@@ -52,6 +52,7 @@
                     "--device=/dev/net/tun:/dev/net/tun"
                     "--sysctl=net.ipv4.ip_forward=1"
                     "--sysctl=net.ipv6.conf.all.forwarding=1"
+                    "--sysctl=net.ipv4.conf.all.src_valid_mark=1"
                 ];
             };
 
@@ -63,9 +64,10 @@
                 environment = {
                     TS_AUTHKEY = region.tsAuthKey;
                     TS_HOSTNAME = region.hostname;
-                    TS_USERSPACE = "true";
+                    TS_USERSPACE = "false";
                     TS_STATE_DIR = "/var/lib/tailscale";
                     TS_EXTRA_ARGS = "--advertise-exit-node --accept-dns=false";
+                    TS_DEBUG_FIREWALL_MODE = "nftables";
                 };
 
                 volumes = [
@@ -74,6 +76,9 @@
 
                 extraOptions = [
                     "--network=container:gluetun-${region.name}"
+                    "--device=/dev/net/tun:/dev/net/tun"
+                    "--cap-add=NET_ADMIN"
+                    "--cap-add=NET_RAW"
                 ];
             };
         };
@@ -107,6 +112,28 @@
                 };
             };
         };
+
+        mkCgnatRule = region: {
+            "ts-cgnat-rule-${region.name}" = {
+                description = "Add high-priority CGNAT → table 52 rule (${region.name})";
+                after = [
+                    "podman-ts-${region.name}.service"
+                    "podman-gluetun-${region.name}.service"
+                ];
+                requires = [ "podman-ts-${region.name}.service" ];
+                wantedBy = [ "multi-user.target" ];
+                serviceConfig = {
+                    Type = "oneshot";
+                    RemainAfterExit = true;
+                    ExecStart = pkgs.writeShellScript "ts-cgnat-rule-${region.name}" ''
+                        set -euo pipefail
+                        sleep 4
+                        ${pkgs.podman}/bin/podman exec "ts-${region.name}" \
+                         ip rule add to 100.64.0.0/10 lookup 52 priority 97 || true
+                    '';
+                };
+            };
+        };
     in
     {
         containerDirs = [ "/containers/ts-exits" ]
@@ -118,6 +145,7 @@
 
         systemd.services = lib.mkMerge (
             (map mkRefreshService regions)
+            ++ (map mkCgnatRule regions)
             ++ (map (region : {
                 "pia-wg-refresh-${region.name}" = {
                     after = [ "network-online.target" ];
