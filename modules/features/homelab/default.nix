@@ -10,6 +10,7 @@
             immich
             gitea
             arr
+            tsExits
         ];
     };
 }

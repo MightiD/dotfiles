@@ -6,13 +6,13 @@
   "regions": [
     {
       "name": "nl",
-      "region": "Netherlands",
+      "region": "nl_amsterdam",
       "hostname": "vpn-exit-nl",
       "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     },
     {
       "name": "jp",
-      "region": "Japan",
+      "region": "japan",
       "hostname": "vpn-exit-jp",
       "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     }
