@@ -6,7 +6,6 @@
             zfs
             networking-homelab
             smbServer
-            openvpnServer
 
             homelabContainers
         ];
