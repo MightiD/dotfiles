@@ -2,7 +2,9 @@
     flake.nixosModules.arr = {
         containerDirs = [
             "/containers/arr"
-            "/containers/arr/gluetun"
+            "/containers/arr/piaVpn"
+            "/containers/arr/piaVpn/pia"
+            "/containers/arr/piaVpn/pia-shared"
             "/containers/arr/qbittorrent"
             "/containers/arr/prowlarr"
             "/containers/arr/sonarr"
@@ -11,32 +13,38 @@
         podmanNetworks = [ "arr" ];
 
         containerNetworks = {
-            gluetun = [ "arr" "traefik" ];
             sonarr = [ "arr" "traefik" ];
             radarr = [ "arr" "traefik" ];
         };
 
         virtualisation.oci-containers.containers = {
-            gluetun = {
-                image = "docker.io/qmcgaw/gluetun:latest";
+            piaVpn = {
+                image = "docker.io/thrnz/docker-wireguard-pia";
                 autoStart = true;
 
                 environmentFiles = [ /containers/arr/arr.env ];
 
                 environment = {
-                    UPDATER_PERIOD = "24h";
+                    # Dont like this (potential dns leaks) but cant resolve
+                    # other containers in the network otherwise
+                    VPNDNS = "0";
                 };
 
                 extraOptions = [
                     "--cap-add=NET_ADMIN"
+                    "--sysctl=net.ipv4.conf.all.src_valid_mark=1"
+                    "--sysctl=net.ipv6.conf.default.disable_ipv6=1"
+                    "--sysctl=net.ipv6.conf.all.disable_ipv6=1"
+                    "--sysctl=net.ipv6.conf.lo.disable_ipv6=1"
+                ];
+
+                volumes = [
+                    "/containers/arr/piaVpn/pia:/pia"
+                    "/containers/arr/piaVpn/pia-shared:/pia-shared"
                 ];
 
                 devices = [
                     "/dev/net/tun:/dev/net/tun"
-                ];
-
-                volumes = [
-                    "/containers/arr/gluetun:/gluetun"
                 ];
 
                 networks = [ "traefik" "arr" ];
@@ -68,10 +76,10 @@
                     "/tank/media:/media"
                 ];
 
-                dependsOn = [ "gluetun" ];
+                dependsOn = [ "piaVpn" ];
 
                 extraOptions = [
-                    "--network=container:gluetun"
+                    "--network=container:piaVpn"
                 ];
             };
 
@@ -86,10 +94,10 @@
                     "/containers/arr/prowlarr:/config"
                 ];
 
-                dependsOn = [ "gluetun" ];
+                dependsOn = [ "piaVpn" ];
 
                 extraOptions = [
-                    "--network=container:gluetun"
+                    "--network=container:piaVpn"
                 ];
             };
 
@@ -139,3 +147,4 @@
         };
     };
 }
+
