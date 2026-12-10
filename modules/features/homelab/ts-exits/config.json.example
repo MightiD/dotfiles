@@ -3,18 +3,18 @@
     "username": "p1234567",
     "password": "your-pia-password"
   },
+  "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "regions": [
     {
       "name": "nl",
-      "region": "nl_amsterdam",
-      "hostname": "vpn-exit-nl",
-      "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      "loc": "nl_amsterdam",
+      "hostname": "vpn-exit-nl"
     },
     {
       "name": "jp",
-      "region": "japan",
-      "hostname": "vpn-exit-jp",
-      "tsAuthKey": "tskey-auth-xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      "loc": "japan",
+      "hostname": "vpn-exit-jp"
     }
   ]
 }
+
