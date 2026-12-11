@@ -6,7 +6,7 @@
             zfs
             networking-homelab
             smbServer
-
+            resticBackup
             homelabContainers
         ];
     };
