@@ -8,6 +8,7 @@
                 set -euo pipefail
 
                 ENV_FILE="''${1:-$HOME/.config/restic/.env}"
+                # shellcheck source=/dev/null
                 . "$ENV_FILE"
 
                 LOG_DIR="''${HOME}/.cache/restic"
@@ -43,14 +44,14 @@
     };
 
     flake.nixosModules.resticBackup = moduleWithSystem ({ self', ... }: {
-        environment.systemPackages = [self'.packages.restic-backup];
+        environment.systemPackages = [self'.packages.resticBackup];
 
         systemd.services.resticBackup = {
             description = "Restic backup";
             serviceConfig = {
                 Type = "oneshot";
                 User = "mightid";
-                ExecStart = "${self'.packages.restic-backup}/bin/restic-backup";
+                ExecStart = "${self'.packages.resticBackup}/bin/resticBackup";
             };
         };
 
