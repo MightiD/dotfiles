@@ -34,7 +34,7 @@
 
                 printf '%s\n' "$(date '+%Y-%m-%d %H:%M')" >> "$LOG"
 
-                BACKUP_OUTPUT=$(restic -r "$REPO" backup "''${DATA[@]}" "''${EXCLUDES[@]}" 2>&1)
+                BACKUP_OUTPUT=$(restic -r "$REPO" backup "''${DATA[@]}" "''${EXCLUDES[@]}" 2>&1) || true
                 printf '%s\n' "$BACKUP_OUTPUT" >> "$LOG"
                 notify "$BACKUP_OUTPUT"
 
