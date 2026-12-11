@@ -2,6 +2,7 @@
     flake.nixosModules.system = {...}: let
         modules = with self.nixosModules; [
             common
+            nixSettings
             user
             networking
             locale
