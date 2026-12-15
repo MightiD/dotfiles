@@ -6,6 +6,7 @@
 
         stylix = {
             enable = true;
+            enableReleaseChecks = false;
             autoEnable = true;
             polarity = "dark";
 
