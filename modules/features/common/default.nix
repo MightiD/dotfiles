@@ -19,6 +19,7 @@
             unzip
             zip
             dmidecode
+            pfetch
         ];
 
         documentation.dev.enable = true;
