@@ -1,12 +1,8 @@
-{inputs, ...}: {
-    perSystem = {system, ...}: {
-        _module.args = {
-            unstablePkgs = import inputs.nixpkgs-unstable {
-                inherit system;
-            };
-        };
-    };
+{
     flake.nixosModules.nixSettings = {
+        nix.settings.experimental-features = ["nix-command" "flakes"];
+        nixpkgs.config.allowUnfree = true;
+
         nix.gc = {
             automatic = true;
             dates = "weekly";
