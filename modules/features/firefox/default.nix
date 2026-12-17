@@ -7,6 +7,7 @@
                 "browser.uidensity" = 1;
                 "sidebar.verticalTabs" = true;
                 "browser.bookmarks.showMobileBookmarks" = false;
+                "browser.toolbars.bookmarks.visibility" = "never";
 
                 "browser.download.useDownloadDir" = false;
 
@@ -15,6 +16,9 @@
                 "browser.newtabpage.activity-stream.showSponsoredCheckboxes" = false;
                 "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
                 "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
+                "browser.newtabpage.activity-stream.showWeather" = false;
+                "browser.newtabpage.pinned" = "[]";
+                "browser.newtabpage.activity-stream.default.sites" = "";
 
                 "browser.urlbar.suggest.bookmark" = false;
                 "browser.urlbar.suggest.engines" = false;
@@ -97,6 +101,16 @@
 
             policies = {
                 DisableFirefoxStudies = true;
+
+                SearchEngines = {
+                    Default = "DuckDuckGo";
+                    Remove = [
+                        "Bing"
+                        "eBay"
+                        "Wikipedia (en)"
+                        "Perplexity"
+                    ];
+                };
 
                 ExtensionSettings = let
                     moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
