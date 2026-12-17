@@ -102,6 +102,10 @@
             policies = {
                 DisableFirefoxStudies = true;
 
+                FirefoxHome = {
+                    TopSites = false;
+                };
+
                 SearchEngines = {
                     Default = "DuckDuckGo";
                     Remove = [
