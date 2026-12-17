@@ -13,5 +13,12 @@
             options = "--delete-older-than 7d";
         };
         nix.optimise.automatic = true;
+
+        virtualisation.vmVariant = {
+            virtualisation = {
+                memorySize = 8192;
+                cores = 4;
+            };
+        };
     };
 }
