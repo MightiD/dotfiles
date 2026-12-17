@@ -17,6 +17,8 @@
             ripgrep
             fd
             unzip
+            zip
+            dmidecode
         ];
 
         documentation.dev.enable = true;
