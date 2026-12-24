@@ -8,6 +8,7 @@
             smbServer
             resticBackup
             homelabContainers
+            plasmaBigscreen
         ];
     };
 }
