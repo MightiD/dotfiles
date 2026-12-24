@@ -24,7 +24,7 @@ hl.monitor({
 hl.monitor({
     output = "HDMI-A-3",
     mode = "1920x1080@60",
-    mirror = "DP-1"
+    mirror = "HDMI-A-1"
 })
 
 
@@ -48,6 +48,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("swaync")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("tailscale systray")
     hl.dsp.focus({ monitor="DP-1" })
 end)
 
