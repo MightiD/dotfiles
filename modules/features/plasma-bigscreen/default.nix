@@ -1,6 +1,6 @@
 { self, ...}: {
     flake.nixosModules.plasmaBigscreen = { pkgs, ... }: {
-        imports = with self.nixosModules; [ firefox ];
+        imports = with self.nixosModules; [ firefox bluetooth ];
 
         services.desktopManager.plasma6.enable = true;
         services.displayManager.sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
@@ -46,7 +46,6 @@
         services.logind.settings.Login = {
             IdleAction = "ignore";
         };
-        hardware.bluetooth.enable = true;
 
         services.pipewire.pulse.enable = true;
         services.pipewire.alsa.enable = true;
