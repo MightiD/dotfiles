@@ -10,7 +10,12 @@
             hyprpolkitagent
             awww
             swaynotificationcenter
+            pcmanfm
+            lxmenu-data
+            shared-mime-info
         ];
+
+        services.gvfs.enable = true;
         
         services.getty.autologinUser = "mightid";
         

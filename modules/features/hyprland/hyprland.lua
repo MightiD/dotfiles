@@ -35,7 +35,7 @@ hs.config({ num_workspaces = 10 })
 
 -- Apps
 local terminal =       "ghostty"
-local fileManager =    "thunar"
+local fileManager =    "pcmanfm"
 local menu =           "fuzzel"
 local browser =        "firefox"
 local screenshot =     "hyprshot -m region output --clipboard-only --freeze"
