@@ -50,6 +50,8 @@
                 networks = [ "traefik" "arr" ];
 
                 labels = {
+                    "io.containers.autoupdate" = "registry";
+
                     "traefik.enable" = "true";
                     "traefik.http.routers.qbt.rule" = "Host(`qbt.internal`)";
                     "traefik.http.routers.qbt.entrypoints" = "web";
@@ -81,6 +83,10 @@
                 extraOptions = [
                     "--network=container:piaVpn"
                 ];
+
+                labels = {
+                    "io.containers.autoupdate" = "registry";
+                };
             };
 
             prowlarr = {
@@ -99,6 +105,10 @@
                 extraOptions = [
                     "--network=container:piaVpn"
                 ];
+
+                labels = {
+                    "io.containers.autoupdate" = "registry";
+                };
             };
 
             sonarr = {
@@ -116,6 +126,8 @@
                 networks = [ "traefik" "arr" ];
 
                 labels = {
+                    "io.containers.autoupdate" = "registry";
+
                     "traefik.enable" = "true";
                     "traefik.http.routers.sonarr.rule" = "Host(`sonarr.internal`)";
                     "traefik.http.routers.sonarr.entrypoints" = "web";
@@ -138,6 +150,8 @@
                 networks = [ "traefik" "arr" ];
 
                 labels = {
+                    "io.containers.autoupdate" = "registry";
+
                     "traefik.enable" = "true";
                     "traefik.http.routers.radarr.rule" = "Host(`radarr.internal`)";
                     "traefik.http.routers.radarr.entrypoints" = "web";

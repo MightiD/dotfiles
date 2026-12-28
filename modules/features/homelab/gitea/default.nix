@@ -33,6 +33,8 @@
                 networks = [ "traefik" "gitea" ];
 
                 labels = {
+                    "io.containers.autoupdate" = "registry";
+
                     "traefik.enable" = "true";
                     "traefik.http.routers.git.rule" = "Host(`git.internal`)";
                     "traefik.http.routers.git.entrypoints" = "web";
@@ -53,6 +55,8 @@
                 ];
 
                 networks = [ "gitea" ];
+
+                labels."io.containers.autoupdate" = "registry";
             };
         };
     };

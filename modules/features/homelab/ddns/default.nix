@@ -5,10 +5,12 @@
         ];
 
         virtualisation.oci-containers.containers.ddns = {
-            image = "oznu/cloudflare-ddns:latest";
+            image = "docker.io/oznu/cloudflare-ddns:latest";
             autoStart = true;
 
             environmentFiles = [ "/containers/ddns/ddns.env" ];
+
+            labels."io.containers.autoupdate" = "registry";
         };
     };
 }

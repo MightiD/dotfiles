@@ -5,7 +5,7 @@
         containerNetworks.traefik = [ "traefik" ];
 
         virtualisation.oci-containers.containers.traefik = {
-            image = "traefik";
+            image = "docker.io/traefik";
             ports = [ "80:80"];
             autoStart = true;
 
@@ -27,6 +27,7 @@
             networks = [ "traefik" ];
 
             labels = {
+                "io.containers.autoupdate" = "registry";
                 "traefik.enable" = "true";
                 "traefik.http.routers.dashboard.rule" = "Host(`dash.internal`)";
                 "traefik.http.routers.dashboard.entrypoints" = "web";

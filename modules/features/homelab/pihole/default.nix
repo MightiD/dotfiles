@@ -7,7 +7,7 @@
         containerNetworks.pihole = [ "traefik" ];
 
         virtualisation.oci-containers.containers.pihole = {
-            image = "pihole/pihole:latest";
+            image = "docker.io/pihole/pihole:latest";
             ports = [
                 "192.168.0.69:53:53/tcp"
                 "192.168.0.69:53:53/udp"
@@ -35,6 +35,8 @@
             networks = [ "traefik" ];
 
             labels = {
+                "io.containers.autoupdate" = "registry";
+
                 "traefik.enable" = "true";
                 "traefik.http.routers.pihole.rule" = "Host(`dns.internal`)";
                 "traefik.http.routers.pihole.entrypoints" = "web";

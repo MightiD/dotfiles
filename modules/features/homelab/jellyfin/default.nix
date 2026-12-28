@@ -8,7 +8,7 @@
         containerNetworks.jellyfin = [ "traefik" ];
 
         virtualisation.oci-containers.containers.jellyfin = {
-            image = "jellyfin/jellyfin";
+            image = "docker.io/jellyfin/jellyfin";
             autoStart = true;
 
             devices = [
@@ -24,6 +24,8 @@
             networks = [ "traefik" ];
 
             labels = {
+                "io.containers.autoupdate" = "registry";
+
                 "traefik.enable" = "true";
                 "traefik.http.routers.jellyfin.rule" = "Host(`jellyfin.internal`)";
                 "traefik.http.routers.jellyfin.entrypoints" = "web";

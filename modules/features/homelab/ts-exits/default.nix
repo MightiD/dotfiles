@@ -39,6 +39,8 @@
                     "--sysctl=net.ipv6.conf.all.forwarding=1"
                     "--sysctl=net.ipv4.conf.all.src_valid_mark=1"
                 ];
+
+                labels."io.containers.autoupdate" = "registry";
             };
         };
 

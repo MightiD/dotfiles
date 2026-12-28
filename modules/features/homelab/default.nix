@@ -1,5 +1,5 @@
-{inputs, self, ...}: {
-    flake.nixosModules.homelabContainers = {
+{ self, ...}: {
+    flake.nixosModules.homelabContainers = { pkgs, ... }: {
         imports = with self.nixosModules; [
             helperFunctions
 
@@ -12,5 +12,14 @@
             arr
             tsExits
         ];
+
+        systemd.timers."podman-auto-update" = {
+            wantedBy = [ "timers.target" ];
+            timerConfig = {
+                OnCalendar = "*-*-* 03:00:00";
+                Persistent = true;
+                RandomizedDelaySec = "15m";
+            };
+        };
     };
 }
