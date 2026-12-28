@@ -23,6 +23,8 @@
             networks = [ "traefik" ];
 
             labels = {
+                "io.containers.autoupdate" = "registry";
+
                 "traefik.enable" = "true";
                 "traefik.http.routers.memos.rule" = "Host(`memos.internal`)";
                 "traefik.http.routers.memos.entrypoints" = "web";
