@@ -11,6 +11,7 @@
             gitea
             arr
             tsExits
+            memos
         ];
 
         systemd.timers."podman-auto-update" = {
