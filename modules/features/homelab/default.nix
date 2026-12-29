@@ -11,6 +11,7 @@
             gitea
             arr
             tsExits
+            portainer
             memos
         ];
 
