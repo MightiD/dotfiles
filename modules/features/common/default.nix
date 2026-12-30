@@ -20,6 +20,7 @@
             zip
             dmidecode
             pfetch
+            smartmontools
         ];
 
         documentation.dev.enable = true;

@@ -5,6 +5,7 @@
             intelDrivers
             system
             zfs
+            smart
             networking-homelab
             smbServer
             resticBackup
