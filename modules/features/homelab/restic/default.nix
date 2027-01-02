@@ -43,15 +43,42 @@
         };
     };
 
-    flake.nixosModules.resticBackup = moduleWithSystem ({ self', ... }: {
+    flake.nixosModules.resticBackup = moduleWithSystem ({ self', ... }: { config, ...}: {
         environment.systemPackages = [self'.packages.resticBackup];
+
+        sops = {
+            secrets = {
+                "restic/password" = {};
+                "restic/webhook" = {};
+                "restic/b2/accountId" = {};
+                "restic/b2/accountKey" = {};
+                "restic/repo" = {};
+            };
+            templates."restic.env" = {
+                content = ''
+                    export DISCORD_WEBHOOK="${config.sops.placeholder."restic/webhook"}"
+                    export RESTIC_PASSWORD="${config.sops.placeholder."restic/password"}"
+                    export B2_ACCOUNT_KEY="${config.sops.placeholder."restic/b2/accountKey"}"
+                    export B2_ACCOUNT_ID="${config.sops.placeholder."restic/b2/accountId"}"
+                    export REPO="${config.sops.placeholder."restic/repo"}"
+
+                    DATA=(
+                        "/tank/files"
+                        "/tank/photos"
+                        "/containers"
+                    )
+                    EXCLUDES=()
+                '';
+            };
+        };
 
         systemd.services.resticBackup = {
             description = "Restic backup";
             serviceConfig = {
                 Type = "oneshot";
-                User = "mightid";
-                ExecStart = "${self'.packages.resticBackup}/bin/resticBackup";
+                User = "root";
+                Environment = "HOME=/root";
+                ExecStart = "${self'.packages.resticBackup}/bin/resticBackup ${config.sops.templates."restic.env".path}";
             };
         };
 
