@@ -10,7 +10,6 @@ result-*
 
 *.age
 *.key
-secrets.yaml
 .env
 
 config.json
