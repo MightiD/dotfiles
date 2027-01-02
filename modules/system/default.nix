@@ -3,6 +3,7 @@
         modules = with self.nixosModules; [
             common
             nixSettings
+            swap
             user
             networking
             locale
