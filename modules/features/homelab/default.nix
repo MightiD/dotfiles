@@ -13,6 +13,7 @@
             tsExits
             portainer
             memos
+            beszel
         ];
 
         systemd.timers."podman-auto-update" = {
