@@ -1,0 +1,44 @@
+{
+    "regions": [
+        {
+          "name": "nl",
+          "loc": "nl_amsterdam",
+          "hostname": "vpn-exit-nl"
+        },
+        {
+          "name": "be",
+          "loc": "belgium",
+          "hostname": "vpn-exit-be"
+        },
+        {
+          "name": "ro",
+          "loc": "ro",
+          "hostname": "vpn-exit-ro"
+        },
+        {
+          "name": "jp",
+          "loc": "japan",
+          "hostname": "vpn-exit-jp"
+        },
+        {
+          "name": "ch",
+          "loc": "swiss",
+          "hostname": "vpn-exit-ch"
+        },
+        {
+          "name": "us",
+          "loc": "us_new_york_city",
+          "hostname": "vpn-exit-us"
+        },
+        {
+          "name": "il",
+          "loc": "israel",
+          "hostname": "vpn-exit-il"
+        },
+        {
+          "name": "uk",
+          "loc": "uk-tottenham",
+          "hostname": "vpn-exit-uk"
+        }
+    ]
+}

@@ -11,5 +11,3 @@ result-*
 *.age
 *.key
 .env
-
-config.json

@@ -1,11 +1,8 @@
 {
     flake.nixosModules.tsExits = { config, lib, pkgs, ... }:
     let
-        rawConfig = builtins.fromJSON (builtins.readFile "/containers/ts-exits/config.json" );
+        rawConfig = builtins.fromJSON (builtins.readFile ./config.json);
 
-        piaUsername = rawConfig.pia.username;
-        piaPassword = rawConfig.pia.password;
-        tsAuthKey = rawConfig.tsAuthKey or "";
         lanNetworks = rawConfig.lanNetworks or [ "192.168.0.0/16" ];
         regions = rawConfig.regions or [];
 
@@ -16,16 +13,15 @@
 
                 environment = {
                     LOC = region.loc;
-                    USER = piaUsername;
-                    PASS = piaPassword;
 
                     TS_HOSTNAME = region.hostname or "vpn-exit-${region.name}";
 
                     LOCAL_NETWORK  = lib.concatStringsSep "," (lanNetworks);
 
                     VPNDNS = "100.100.69.1";
-                    TS_AUTHKEY = tsAuthKey;
                 };
+
+                environmentFiles = [ config.sops.templates."ts-exits.env".path ];
 
                 volumes = [
                     "/containers/ts-exits/${region.name}/pia:/pia"
@@ -43,13 +39,27 @@
                 labels."io.containers.autoupdate" = "registry";
             };
         };
-
     in
     {
         containerDirs = [ "/containers/ts-exits" ]
             ++ map (r: "/containers/ts-exits/${r.name}") regions
             ++ map (r: "/containers/ts-exits/${r.name}/pia") regions
             ++ map (r: "/containers/ts-exits/${r.name}/tailscale") regions;
+
+        sops = {
+            secrets = {
+                "ts-exits/user" = {};
+                "ts-exits/pass" = {};
+                "ts-exits/authKey" = {};
+            };
+            templates."ts-exits.env" = {
+                content = ''
+                    USER=${config.sops.placeholder."ts-exits/user"}
+                    PASS=${config.sops.placeholder."ts-exits/pass"}
+                    TS_AUTHKEY=${config.sops.placeholder."ts-exits/authKey"}
+                '';
+            };
+        };
 
         networking.firewall.checkReversePath = "loose";
 
