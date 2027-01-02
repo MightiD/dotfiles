@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.immich = {
+    flake.nixosModules.immich = { config, ...}: {
         containerDirs = [
             "/containers/immich"
             "/containers/immich/immich-machine-learning"
@@ -14,12 +14,33 @@
             immich-database = [ "immich" ];
         };
 
+        sops = {
+            secrets = {
+                "immich/db-name" = {};
+                "immich/db-user" = {};
+                "immich/db-pass" = {};
+            };
+            templates."immich.env" = {
+                content = ''
+                    POSTGRES_PASSWORD=${config.sops.placeholder."immich/db-pass"}
+                    DB_PASSWORD=${config.sops.placeholder."immich/db-pass"}
+
+                    POSTGRES_USER=${config.sops.placeholder."immich/db-user"}
+                    DB_USERNAME=${config.sops.placeholder."immich/db-user"}
+
+                    POSTGRES_DB=${config.sops.placeholder."immich/db-name"}
+                    DB_DATABASE_NAME=${config.sops.placeholder."immich/db-name"}
+                '';
+            };
+        };
+
+
         virtualisation.oci-containers.containers = {
             immich-server = {
                 image = "ghcr.io/immich-app/immich-server:v4";
                 autoStart = true;
 
-                environmentFiles = [ /containers/immich/immich.env ];
+                environmentFiles = [ config.sops.templates."immich.env".path ];
 
                 environment = {
                     TZ = "Europe/London";
@@ -87,7 +108,7 @@
                 image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0";
                 autoStart = true;
 
-                environmentFiles = [ /containers/immich/immich.env ];
+                environmentFiles = [ config.sops.templates."immich.env".path ];
 
                 environment = {
                     POSTGRES_INITDB_ARGS = "--data-checksums";
