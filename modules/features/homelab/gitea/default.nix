@@ -1,9 +1,5 @@
 {
-    flake.nixosModules.gitea = {
-        containerDirs = [
-            "/containers/gitea"
-        ];
-
+    flake.nixosModules.gitea = { config, ...}: {
         podmanNetworks = [ "gitea" ];
 
         containerNetworks = {
@@ -11,12 +7,32 @@
             gitea-db = [ "gitea" ];
         };
 
+        sops = {
+            secrets = {
+                "gitea/db-name" = {};
+                "gitea/db-user" = {};
+                "gitea/db-pass" = {};
+            };
+            templates."gitea.env" = {
+                content = ''
+                    POSTGRES_PASSWORD=${config.sops.placeholder."gitea/db-pass"}
+                    GITEA__database__PASSWD=${config.sops.placeholder."gitea/db-pass"}
+
+                    POSTGRES_USER=${config.sops.placeholder."gitea/db-user"}
+                    GITEA__database__USER=${config.sops.placeholder."gitea/db-user"}
+
+                    POSTGRES_DB=${config.sops.placeholder."gitea/db-name"}
+                    GITEA__database__NAME=${config.sops.placeholder."gitea/db-name"}
+                '';
+            };
+        };
+
         virtualisation.oci-containers.containers = {
             gitea = {
                 image = "docker.gitea.com/gitea:latest";
                 autoStart = true;
 
-                environmentFiles = [ /containers/gitea/gitea.env ];
+                environmentFiles = [ config.sops.templates."gitea.env".path ];
 
                 environment = {
                     USER_UID = "1000";

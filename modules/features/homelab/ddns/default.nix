@@ -1,9 +1,5 @@
 {
     flake.nixosModules.ddns = { config, ...}: {
-        containerDirs = [
-            "/containers/ddns"
-        ];
-
         sops = {
             secrets = {
                 "ddns/key" = {};
