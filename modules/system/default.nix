@@ -12,6 +12,7 @@
             syncthing
             time
             openssh
+            sops
             containers
         ];
     in {

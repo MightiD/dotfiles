@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.arr = {
+    flake.nixosModules.arr = { config, ...}: {
         containerDirs = [
             "/containers/arr"
             "/containers/arr/piaVpn"
@@ -17,14 +17,33 @@
             radarr = [ "arr" "traefik" ];
         };
 
+        sops = {
+            secrets = {
+                "arr/user" = {};
+                "arr/pass" = {};
+                "arr/loc" = {};
+            };
+            templates."arr.env" = {
+                content = ''
+                    USER=${config.sops.placeholder."arr/user"}
+                    PASS=${config.sops.placeholder."arr/pass"}
+                    LOC=${config.sops.placeholder."arr/loc"}
+                '';
+            };
+        };
+
         virtualisation.oci-containers.containers = {
             piaVpn = {
                 image = "docker.io/thrnz/docker-wireguard-pia";
                 autoStart = true;
 
-                environmentFiles = [ /containers/arr/arr.env ];
+                environmentFiles = [ config.sops.templates."arr.env".path ];
 
                 environment = {
+                    TZ = "Europe/London";
+                    PUID = "1000";
+                    PGID = "1000";
+
                     # Dont like this (potential dns leaks) but cant resolve
                     # other containers in the network otherwise
                     VPNDNS = "0";
@@ -68,8 +87,10 @@
                 image = "lscr.io/linuxserver/qbittorrent:latest";
                 autoStart = true;
 
-                environmentFiles = [ "/containers/arr/arr.env" ];
                 environment = {
+                    TZ = "Europe/London";
+                    PUID = "1000";
+                    PGID = "1000";
                     WEBUI_PORT = "8080";
                 };
 
@@ -93,8 +114,6 @@
                 image = "lscr.io/linuxserver/prowlarr:latest";
                 autoStart = true;
 
-                environmentFiles = [ "/containers/arr/arr.env" ];
-
                 volumes = [
                     "/etc/localtime:/etc/localtime:ro"
                     "/containers/arr/prowlarr:/config"
@@ -114,8 +133,6 @@
             sonarr = {
                 image = "lscr.io/linuxserver/sonarr:latest";
                 autoStart = true;
-
-                environmentFiles = [ "/containers/arr/arr.env" ];
 
                 volumes = [
                     "/etc/localtime:/etc/localtime:ro"
@@ -138,8 +155,6 @@
             radarr = {
                 image = "lscr.io/linuxserver/radarr:latest";
                 autoStart = true;
-
-                environmentFiles = [ "/containers/arr/arr.env" ];
 
                 volumes = [
                     "/etc/localtime:/etc/localtime:ro"
